@@ -1,0 +1,28 @@
+<div class="app-container">
+  <div class="app-header">
+    <h1>Welcome to {{ title }}!</h1>
+    <nav class="main-nav">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-link"
+        >Home</a
+      >
+      <a routerLink="/editor" routerLinkActive="active" class="nav-link"
+        >Editor</a
+      >
+      <a routerLink="/tiny-editor" routerLinkActive="active" class="nav-link"
+        >Tiny Editor</a
+      >
+    </nav>
+  </div>
+
+  <div class="app-content">
+    <router-outlet></router-outlet>
+  </div>
+
+  <div class="app-footer">
+    <p>Built with Angular {{ title }}</p>
+  </div>
+</div>

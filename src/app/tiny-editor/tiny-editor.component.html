@@ -1,0 +1,45 @@
+<div class="tiny-editor-container">
+  <div class="editor-header">
+    <h1>Tiny Editor</h1>
+    <div class="navigation">
+      <a routerLink="/" class="btn btn-secondary">← Back to Home</a>
+    </div>
+  </div>
+
+  <div class="editor-toolbar">
+    <div class="toolbar-info">
+      <span class="status-indicator" [class.ready]="isReady">
+        {{ isReady ? "✅ Ready" : "⏳ Loading..." }}
+      </span>
+    </div>
+
+    <div class="toolbar-actions">
+      <button (click)="clearContent()" class="btn btn-warning">Clear</button>
+      <button (click)="saveContent()" class="btn btn-primary">Save</button>
+    </div>
+  </div>
+
+  <div class="editor-content">
+    <div class="editor-wrapper">
+      <!-- TinyMCE Editor -->
+      <div id="tinymce-container" class="tinymce-editor">
+        <div class="editor-placeholder" *ngIf="!isReady">
+          <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading TinyMCE...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="editor-footer">
+    <div class="content-info">
+      <span
+        >Status:
+        {{ isReady ? "Ready for integration" : "Initializing..." }}</span
+      >
+      <span>Content Length: {{ content.length }} characters</span>
+    </div>
+  </div>
+</div>
